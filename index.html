@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>LK — LingvoKompas</title>
+<meta name="claude:search" content="LK LingvoKompas: курс русского языка A1–B1 для говорящих на узбекском и на русском. Стартовая страница о курсе, пробный тест без регистрации, определяющий уровень, тренажёр по четырём навыкам (фонетика, лексика, грамматика, орфография) с объяснениями на русском или узбекском и запись на курс. Светлый минималистичный дизайн.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Unbounded:wght@500;600&display=swap">
+<style>
+:root{--bg:#f5f5f4;--sf:#fff;--tx:#0a0a0a;--mu:#666;--ln:#e2e2e0;--btn:#000;--btnt:#fff;--ok:#16a34a;--bad:#dc2626;--pc:#e8571f;--pl:#12946a;--pg:#2f5bff;--po:#c93a8d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0b;--sf:#151515;--tx:#f5f5f5;--mu:#9a9a9a;--ln:#2a2a2a;--btn:#fff;--btnt:#000;--ok:#4ade80;--bad:#ff7b7b;--pc:#ff8a5c;--pl:#3ddc9c;--pg:#7f9bff;--po:#ff7ac0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0b;--sf:#151515;--tx:#f5f5f5;--mu:#9a9a9a;--ln:#2a2a2a;--btn:#fff;--btnt:#000;--ok:#4ade80;--bad:#ff7b7b;--pc:#ff8a5c;--pl:#3ddc9c;--pg:#7f9bff;--po:#ff7ac0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Onest,system-ui,sans-serif;transition:background .6s}
+body[data-l="1"]{--cP:var(--tx);--cL:var(--tx);--cG:var(--tx);--cO:var(--tx);--ac:var(--tx)}
+body[data-l="2"]{--cP:var(--pg);--cL:var(--pg);--cG:var(--pg);--cO:var(--pg);--ac:var(--pg)}
+body[data-l="3"],body[data-l="4"]{--cP:var(--pc);--cL:var(--pl);--cG:var(--pg);--cO:var(--po);--ac:var(--pg)}
+body[data-l="4"]{background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 12%,var(--bg)),color-mix(in srgb,var(--pg) 14%,var(--bg)) 60%,color-mix(in srgb,var(--pl) 12%,var(--bg)))}
+body[data-l="4"] .w{background:color-mix(in srgb,var(--cc) 14%,var(--sf))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.app{display:grid;grid-template-columns:92px minmax(0,1fr) 280px;min-height:100vh}
+.side{border-right:1px solid var(--ln);background:var(--sf);padding:14px 8px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.lg{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;background:var(--btn);color:var(--btnt);display:grid;place-items:center;font-weight:800;letter-spacing:-.02em}
+.tab{border:0;background:none;border-radius:12px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--mu);text-align:center}
+.tab.on{background:var(--btn);color:var(--btnt)}
+.tab:not(.on):hover{background:var(--bg)}
+.sg{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.sg button{border:0;background:none;padding:7px 2px;font-size:11px;font-weight:700;color:var(--mu)}
+.sg button.on{background:var(--btn);color:var(--btnt)}
+.mn{padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.w,.card,.pn{background:var(--sf);border:1px solid var(--ln);border-radius:16px;transition:background .6s}
+.w{padding:14px}
+.wh{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--cc)}
+.wh .bd{margin-left:auto}
+.big{font-size:34px;font-weight:800;line-height:1.1;margin:10px 0 2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dl{font-size:12px;color:var(--mu);margin-bottom:10px}
+.bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cc,var(--ac));border-radius:4px;transition:width .5s,background .6s}
+.bd{border:1px solid var(--ln);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;color:var(--mu);white-space:nowrap}
+.card{padding:22px;flex:1}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.q{font-size:30px;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin:0 0 20px}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.op{min-height:68px;border:1.5px solid var(--ln);background:var(--sf);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;text-align:left}
+.op i{font-style:normal;width:26px;height:26px;border-radius:8px;border:1px solid var(--ln);display:grid;place-items:center;font-size:12px;color:var(--mu);flex:none}
+.op:not(:disabled):hover{border-color:var(--tx)}
+.op.sel{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--sf))}
+.op.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--sf))}
+.ex{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:14px}
+.ft{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.st{font-size:22px;font-weight:800;display:flex;align-items:center;gap:6px}
+.sp{flex:1}
+.bk{background:var(--btn);color:var(--btnt);border:0;border-radius:12px;padding:0 26px;min-height:48px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.bk:disabled{opacity:.35;cursor:default}
+.rp{padding:20px 20px 20px 0}
+.pn{padding:18px;position:sticky;top:20px}
+.pt{display:flex;align-items:center;gap:8px;font-weight:800}
+.lv{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:16px 0 4px;font-variant-numeric:tabular-nums}
+.lb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 12px}
+.lb button{border:1.5px solid var(--ln);background:var(--sf);border-radius:10px;min-height:44px;font-weight:800;font-size:16px}
+.lb button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.sw{display:flex;gap:4px;margin:12px 0}
+.sw i{flex:1;height:10px;border-radius:5px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--ln);font-size:14px}
+.kv b{font-variant-numeric:tabular-nums}
+.sec{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:left;font-weight:600}
+th{color:var(--mu);font-size:12px}
+.tw{overflow-x:auto}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--ln)}.lg{margin:0 8px 0 0}.tab{flex-direction:row;padding:8px 12px}.sg{flex-direction:row}.sg button{padding:7px 10px}.rp{padding:0 20px 20px}.pn{position:static}.ws{grid-template-columns:1fr 1fr}.os{grid-template-columns:1fr}.q{font-size:24px}}
+
+:root{--bg:#f4f0e8;--sf:#fffdf8;--tx:#15201e;--mu:#6b716c;--ln:#e4ddcf;--btn:#15201e;--btnt:#fffdf8;--r:20px;--dsp:Unbounded,Onest,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1514;--sf:#162120;--tx:#eef3ef;--mu:#93a39f;--ln:#25353a;--btn:#eef3ef;--btnt:#0e1514}}
+:root[data-theme="dark"]{--bg:#0e1514;--sf:#162120;--tx:#eef3ef;--mu:#93a39f;--ln:#25353a;--btn:#eef3ef;--btnt:#0e1514}
+.lg{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#0f766e,#2dd4bf);color:#fff}
+.tab{border-radius:14px;transition:background .2s,color .2s}
+.w,.card,.pn{border-radius:var(--r);box-shadow:0 14px 30px -22px rgba(20,32,30,.45)}
+.w{transition:transform .2s,background .6s}.w:hover{transform:translateY(-2px)}
+.hd h1{font:600 28px/1.1 var(--dsp);margin:0;letter-spacing:-.02em}.hd p{margin:6px 0 0;color:var(--mu)}
+.q{font:600 26px/1.25 var(--dsp);letter-spacing:-.01em}.big,.lv{font-family:var(--dsp);font-weight:600}
+.op{border-radius:16px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.op:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.bk{border-radius:14px;transition:transform .15s}.bk:not(:disabled):hover{transform:translateY(-1px)}
+.seg{display:flex;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--ln);border-radius:14px;min-width:240px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;color:var(--mu)}
+.seg button.on{background:var(--btn);color:var(--btnt)}
+.row{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--ln);flex-wrap:wrap}
+.row:first-of-type{border-top:0}.row>div:first-child{flex:1;min-width:180px}.row b{display:block}.row small{color:var(--mu)}
+.tg{width:52px;height:30px;border-radius:15px;border:1px solid var(--ln);background:var(--bg);position:relative;padding:0}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mu);transition:left .2s}
+.tg.on{background:#0f766e;border-color:#0f766e}.tg.on::after{left:25px;background:#fff}
+.dng{border:1px solid var(--bad);color:var(--bad);background:none;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700}
+.nomo *{transition:none!important;animation:none!important}
+:root,:root[data-theme="light"]{--bg:#fff;--sf:#fff;--tx:#000;--mu:#7b7b7b;--ln:#e6e6e6;--btn:#000;--btnt:#fff;--g:#f7f7f7;--dsp:Onest,system-ui,sans-serif}
+:root[data-theme="dark"]{--g:#101a19;--dsp:Onest,system-ui,sans-serif}
+.side,.rp{background:var(--g)}
+.pn{background:none;border:0;box-shadow:none;padding:0}
+.lg{width:44px;height:44px;margin:0 0 22px;border-radius:10px;background:#000;color:#fff}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:8px 0 4px}
+.tab{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 0;border-radius:0;font-size:15px;position:relative;background:none}
+.tab.on,.tab:not(.on):hover{background:none;color:var(--tx)}
+.tab.on::before{content:"";position:absolute;left:-20px;top:4px;bottom:4px;width:3px;background:var(--tx)}
+.sg{flex-direction:row;border-radius:6px}.sg button{flex:1;padding:9px 4px}
+.hd{border-bottom:1px solid var(--ln);padding-bottom:30px}
+.hd h1{font:800 46px/1.05 var(--dsp);letter-spacing:-.035em}
+.hd p{font-size:16px;line-height:1.6;max-width:520px;margin:14px 0 24px}.hd p:last-child{margin-bottom:0}
+.w,.card{border-radius:12px;box-shadow:none}.card{padding:26px}.op{border-radius:12px}
+.q{font:800 28px/1.2 var(--dsp);letter-spacing:-.025em}.big,.lv{font-weight:800}
+.bk{border-radius:4px;text-transform:uppercase;letter-spacing:.04em;font-size:14px;font-weight:800}
+.sec{border-radius:999px;border-width:1.5px}
+@media(min-width:1001px){.app{grid-template-columns:220px minmax(0,1fr) 280px}.side{padding:22px 20px;gap:2px;border-right:1px solid var(--ln)}.rp{border-left:1px solid var(--ln);padding:28px 22px}.mn{padding:44px 48px;gap:28px}}
+@media(max-width:1000px){.hd h1{font-size:34px}.mn{padding:24px 20px}.tab.on{border-bottom:2px solid var(--tx)}.tab.on::before{display:none}.lbl{display:none}}
+.side{background:var(--bg)}.rp{background:var(--bg);border-left:0}
+.lg{border-radius:50%}
+.tab{padding:10px 12px;border-radius:12px}
+.tab.on{background:var(--g);color:var(--tx)}.tab.on::before{display:none}
+.tab:not(.on):hover{background:var(--g)}
+.sg{border-radius:999px;background:var(--g);border:0;padding:3px}.sg button{border-radius:999px}
+.hd{border:0;padding-bottom:8px}
+.hd h1{font:700 56px/1.02 var(--dsp);letter-spacing:-.045em;max-width:780px}
+.hd p{font-size:18px;color:var(--mu);max-width:560px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.bk{border-radius:999px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;padding:0 28px;min-height:50px}
+.bk.ghost{background:none;color:var(--tx);border:1.5px solid var(--ln)}.bk.ghost:hover{border-color:var(--tx)}
+.w,.card{background:var(--g);border:0;border-radius:24px}
+.pn{background:var(--g);border-radius:24px;padding:22px}
+.op{background:var(--bg);border-radius:18px;border-color:transparent}
+.bd{background:var(--bg);border:0;padding:4px 12px}
+.seg{border-radius:999px;border:0}.seg button{border-radius:999px}
+.dng{border-radius:999px}.sec{background:var(--bg)}
+@media(min-width:1001px){.mn{padding:56px 64px}}
+@media(max-width:1000px){.hd h1{font-size:36px}.tab.on{border-bottom:0}}
+.in{width:100%;border:1.5px solid transparent;background:var(--bg);color:var(--tx);border-radius:14px;min-height:50px;padding:0 18px;font:inherit;font-size:16px;margin-bottom:12px}
+.in:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.in.sm{width:150px;margin:0;min-height:44px}
+.mds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.md{border:1.5px solid transparent;background:var(--bg);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.md small{color:var(--mu);line-height:1.35}
+.md.on{border-color:var(--tx)}
+.wr{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--ln);flex-wrap:wrap}
+.wl .wr:first-child{border-top:0}
+.wi{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.wt{flex:1;min-width:160px}.wt b{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wt small{color:var(--mu)}
+.wa{display:flex;gap:8px;align-items:center}.wa .bk{min-height:44px;padding:0 20px}
+.er{width:100%;color:var(--bad);font-size:13px}
+@media(max-width:1000px){.mds{grid-template-columns:1fr}}
+.gt{min-height:100vh;display:flex;justify-content:center;padding:28px 20px;background:var(--bg)}
+.gi{width:100%;max-width:560px;display:flex;flex-direction:column}
+.gtop{display:flex;justify-content:space-between;align-items:center}
+.gtop .seg{min-width:0}.gtop .seg button{min-height:34px}
+.gm{display:flex;flex-direction:column;gap:14px;margin-top:12vh}
+.gh{font:700 clamp(32px,8vw,48px)/1.05 var(--dsp);letter-spacing:-.045em;margin:0}
+.gp{color:var(--mu);font-size:17px;line-height:1.55;margin:0}
+.gm .bk{width:100%;justify-content:center}
+.lk{background:none;border:0;color:var(--mu);font-weight:600;padding:12px}
+.lk:hover{color:var(--tx)}
+.gb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--g);border-radius:16px;padding:12px 16px;font-size:14px}
+.gb span{flex:1;min-width:180px}.gb .bk{min-height:40px;padding:0 18px;font-size:14px}
+.gdiv{display:flex;align-items:center;gap:12px;color:var(--mu);font-size:13px}.gdiv::before,.gdiv::after{content:"";flex:1;height:1px;background:var(--ln)}
+#gbtn{min-height:44px;display:flex;justify-content:center}
+.ua{display:flex;align-items:center;gap:10px}.ua img{width:32px;height:32px;border-radius:50%}
+/* ===== Лендинг ===== */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.lp-in{max-width:1120px;margin:0 auto;padding:0 24px}
+.lp-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.lp-nav .lp-in{display:flex;align-items:center;gap:14px;height:64px}
+.lp-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.lp-brand .lg{width:36px;height:36px;margin:0;border-radius:50%}
+.lp-links{display:flex;gap:24px;margin-left:16px;flex:1}
+.lp-links a,.lp-ft a{color:var(--mu);text-decoration:none;font-weight:600;font-size:14px}
+.lp-links a:hover,.lp-ft a:hover{color:var(--tx)}
+.lp-nav .bk{min-height:40px;padding:0 18px;font-size:14px}
+.lp-nav .seg{min-width:0;padding:3px}.lp-nav .seg button{min-height:32px;padding:0 10px;font-size:13px}
+.lp-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding:72px 0 64px}
+.lp-badge{display:inline-flex;border:1px solid var(--ln);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;color:var(--mu);margin-bottom:22px}
+.lp-h1{font:700 clamp(40px,6vw,68px)/1.02 var(--dsp);letter-spacing:-.045em;margin:0 0 20px}
+.lp-lead{font-size:18px;line-height:1.6;color:var(--mu);margin:0 0 30px;max-width:520px}
+.lp-cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.lp-note{margin-top:16px;font-size:13px;color:var(--mu)}
+.lp-prev{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--ln);border-radius:28px;background:var(--g);--cP:var(--pc);--cL:var(--pl);--cG:var(--pg);--cO:var(--po);pointer-events:none;user-select:none}
+.lp-prev .ws{grid-template-columns:1fr 1fr}
+.lp-prev .big{font-size:28px}
+.lp-prev .card{padding:18px;flex:none}
+.lp-prev .q{font-size:22px;margin-bottom:14px}
+.lp-prev .op{min-height:48px;font-size:16px;padding:8px 12px}
+.lp-sec{padding:84px 0;border-top:1px solid var(--ln)}
+.lp-eye{font-size:13px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.lp-h2{font:700 clamp(28px,4vw,42px)/1.08 var(--dsp);letter-spacing:-.035em;margin:0 0 14px;max-width:680px}
+.lp-sub{font-size:17px;line-height:1.6;color:var(--mu);max-width:600px;margin:0 0 40px}
+.lp-g3,.lp-g4{display:grid;gap:14px}
+.lp-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lp-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lp-c{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.lp-c h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.lp-c p{margin:0;color:var(--mu);line-height:1.55;font-size:15px}
+.lp-n{width:34px;height:34px;border-radius:50%;background:var(--btn);color:var(--btnt);display:grid;place-items:center;font-weight:800;font-size:14px}
+.lp-i{width:44px;height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center}
+.lp-dots{display:flex;gap:6px;margin-bottom:6px}.lp-dots i{width:18px;height:18px;border-radius:50%;display:block;border:1px solid var(--ln)}
+.lp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.lp-split .lp-sub{margin-bottom:0}
+.lp-cta{margin:0 0 72px;background:var(--btn);color:var(--btnt);border-radius:32px;padding:64px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.lp-cta .lp-h2{margin:0;max-width:640px}
+.lp-cta .bk{background:var(--btnt);color:var(--btn)}
+.lp-cta .bk.ghost{background:none;color:var(--btnt);border-color:color-mix(in srgb,var(--btnt) 35%,transparent)}
+.lp-ft{border-top:1px solid var(--ln);padding:28px 0 40px}.lp-ft .lp-in{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.lp-ft nav{display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.lp-links,.lp-login{display:none}.lp-nav .lp-in{justify-content:space-between}.lp-hero,.lp-split{grid-template-columns:1fr;gap:36px}.lp-hero{padding:44px 0}.lp-g3{grid-template-columns:1fr}.lp-g4{grid-template-columns:1fr 1fr}.lp-sec{padding:56px 0}.lp-cta{padding:44px 20px}.lp-brand b{display:none}}
+@media(max-width:520px){.lp-g4{grid-template-columns:1fr}.lp-nav .bk{padding:0 14px}}
+/* ===== Плавность ===== */
+.bk,.op,.tab,.seg button,.sg button,.lp-c,.md,.in{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease}
+.bk:not(:disabled):active,.op:not(:disabled):active{transform:scale(.98)}
+.lp-c:hover{border-color:var(--tx)}
+.lp-nav{view-transition-name:lpnav}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+@keyframes lpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app.fx>*{animation:lpIn .35s ease both}
+.lp-hero>*{animation:lpIn .6s cubic-bezier(.2,.7,.2,1) both}.lp-hero>*:nth-child(2){animation-delay:.12s}
+.gm>*{animation:lpIn .4s ease both}.gm>*:nth-child(2){animation-delay:.04s}.gm>*:nth-child(3){animation-delay:.08s}.gm>*:nth-child(4){animation-delay:.12s}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
+.app{min-height:100vh;min-height:100dvh}.gt{min-height:100dvh}
+@media(max-width:700px){
+.app{display:block}
+.side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;flex-direction:row;flex-wrap:nowrap;justify-content:space-around;align-items:stretch;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.side .lg,.side .lbl,.side .sg,.side>span{display:none}
+.tab{flex:1;min-width:0;min-height:52px;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:6px 2px;font-size:11px;border-radius:12px}
+.tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn{padding:18px 16px 24px;gap:16px}
+.rp{padding:0 16px calc(96px + env(safe-area-inset-bottom,0px))}
+.hd h1{font-size:30px}.hd p{font-size:16px;margin:10px 0 18px}
+.hd .acts{display:flex;gap:8px;flex-wrap:wrap}.hd .acts .bk{flex:1 1 140px;justify-content:center}
+.card{padding:18px}.q{font-size:22px}.op{min-height:60px;font-size:17px}
+.ws{gap:10px}.big{font-size:28px}
+.lp-in{padding:0 18px}
+.lp-nav .lp-in{height:58px;gap:8px}.lp-nav .bk{min-height:38px;font-size:13px;padding:0 14px}
+.lp-hero{padding:32px 0 40px;gap:28px}.lp-badge{margin-bottom:16px}
+.lp-h1{font-size:clamp(34px,10vw,44px)}.lp-lead{font-size:16px;margin-bottom:22px}
+.lp-cta-row .bk{flex:1 1 100%;justify-content:center}
+.lp-prev{padding:12px;border-radius:22px}.lp-prev .ws{display:none}
+.lp-sec{padding:44px 0}.lp-sub{font-size:16px;margin-bottom:28px}.lp-c{padding:20px}
+.lp-cta{border-radius:24px;padding:36px 18px;margin-bottom:40px}.lp-cta .lp-cta-row{width:100%}
+.lp-ft .lp-in{flex-direction:column;align-items:flex-start}
+.gt{padding:20px 16px}.gm{margin-top:8vh}
+}
+.lp-in.lp-hero{padding-inline:24px;position:relative}
+.lp-hero::before{content:"";position:absolute;inset:-30px 0 auto;height:420px;z-index:-1;pointer-events:none;filter:blur(24px);background:radial-gradient(55% 60% at 25% 30%,color-mix(in srgb,var(--pg) 18%,transparent),transparent 70%),radial-gradient(45% 55% at 80% 20%,color-mix(in srgb,var(--pc) 14%,transparent),transparent 70%)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:translateY(16px) scale(.9)}60%{opacity:1;transform:translateY(-2px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes sheen{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@keyframes expand{from{opacity:0;transform:translateY(-8px);max-height:0;padding-top:0;padding-bottom:0}to{opacity:1;transform:none;max-height:320px}}
+@keyframes checkIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.lp-hero>div:first-child{animation:none}
+.lp-hero>div:first-child>*{animation:rise .75s cubic-bezier(.2,.8,.2,1) backwards}
+.lp-hero>div:first-child>:nth-child(1){animation-delay:.05s}.lp-hero>div:first-child>:nth-child(2){animation-delay:.12s}.lp-hero>div:first-child>:nth-child(3){animation-delay:.22s}.lp-hero>div:first-child>:nth-child(5){animation-delay:.6s}
+.lp-hero>div:first-child>.lp-cta-row{animation:none}
+.lp-cta-row .bk{animation:pop .65s cubic-bezier(.2,.9,.3,1.1) backwards}
+.lp-hero .lp-cta-row .bk:nth-child(1){animation-delay:.35s}.lp-hero .lp-cta-row .bk:nth-child(2){animation-delay:.47s}
+.lp-hero .lp-cta-row .bk:not(.ghost){position:relative;overflow:hidden}
+.lp-hero .lp-cta-row .bk:not(.ghost)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-130%);animation:sheen 2.6s ease-in-out 1.4s 2}
+.bk:not(:disabled):active,.op:not(:disabled):active{transform:scale(.97)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),border-color .2s}.rv.in{opacity:1;transform:none}
+.fresh .hd>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}.fresh .hd>:nth-child(2){animation-delay:.06s}.fresh .hd>:nth-child(3){animation-delay:.14s}
+.fresh .ws .w{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}.fresh .ws .w:nth-child(2){animation-delay:.06s}.fresh .ws .w:nth-child(3){animation-delay:.12s}.fresh .ws .w:nth-child(4){animation-delay:.18s}
+.fresh .card .q{animation:rise .45s cubic-bezier(.2,.8,.2,1) .08s backwards}
+.fresh .os .op{animation:pop .55s cubic-bezier(.2,.9,.3,1.1) backwards}.fresh .os .op:nth-child(1){animation-delay:.14s}.fresh .os .op:nth-child(2){animation-delay:.21s}.fresh .os .op:nth-child(3){animation-delay:.28s}.fresh .os .op:nth-child(4){animation-delay:.35s}
+.ex{padding:14px 16px 14px 18px;border-radius:16px;border-left:4px solid var(--mu);font-size:15px;line-height:1.55;overflow:hidden}
+.ex.good{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--bg))}
+.ex.miss{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg))}
+.exh{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.ex.good .exh{color:var(--ok)}.ex.miss .exh{color:var(--bad)}
+.exf .ex{animation:expand .55s cubic-bezier(.2,.8,.2,1) backwards}
+.exf .exh{animation:checkIn .4s cubic-bezier(.2,.9,.3,1.3) .2s backwards}
+.exf .ft .bk{animation:pop .5s cubic-bezier(.2,.9,.3,1.1) .25s backwards}
+@media(max-width:700px){.lp-in.lp-hero{padding-inline:18px}}
+
+/* --- общая вёрстка --- */
+html{scroll-behavior:smooth}
+.lp-sec{scroll-margin-top:80px}
+.lp-h1,.lp-h2,.lp-c h3{text-wrap:balance}
+.lp-lead,.lp-sub,.lp-c p{text-wrap:pretty}
+img,svg{max-width:100%}
+/* --- главное меню (новое) --- */
+.lpn{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);view-transition-name:lpnav}
+.lpn-in{max-width:1120px;margin:0 auto;padding:0 24px;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.lpn-brand{display:flex;align-items:center;gap:10px;justify-self:start;color:inherit;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.lpn-brand .lg{width:36px;height:36px;margin:0;border-radius:50%}
+.lpn-links{display:flex;gap:28px}
+.lpn-links>a{color:var(--mu);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+.lpn-links>a:hover{color:var(--tx)}
+.lpn-m{display:none}
+.lpn-acts{display:flex;align-items:center;gap:10px;justify-self:end}
+.lpn-acts .bk{min-height:40px;padding:0 18px;font-size:14px}
+.lpn-acts .lpn-login{border-color:transparent;background:none;box-shadow:none;color:var(--mu);padding:0 8px}
+.lpn-acts .lpn-login:hover{color:var(--tx);background:none}
+.lpn .seg{min-width:0;padding:3px}.lpn .seg button{min-height:32px;padding:0 10px;font-size:13px}
+.lpn-burger{display:none;width:44px;height:44px;border:1px solid var(--ln);border-radius:12px;background:none;color:var(--tx);place-items:center;cursor:pointer;padding:0}
+.lpn-burger .i-c{display:none}.lpn.open .lpn-burger .i-o{display:none}.lpn.open .lpn-burger .i-c{display:block}
+@media(max-width:900px){
+.lpn-in{grid-template-columns:1fr auto;padding:0 18px;height:58px}
+.lpn-acts{gap:8px}.lpn-acts .seg,.lpn-acts .lpn-login{display:none}
+.lpn-acts .bk{min-height:40px;padding:0 14px}
+.lpn-burger{display:grid}
+.lpn-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px 18px 18px;background:var(--bg);border-bottom:1px solid var(--ln)}
+.lpn.open .lpn-links{display:flex}
+.lpn-links>a{font-size:17px;padding:15px 0;border-bottom:1px solid var(--ln)}
+.lpn-m{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
+.lp-sec{scroll-margin-top:70px}
+}
+@media(max-width:400px){.lpn-brand b{display:none}}
+</style>
+<style id="layout-fix">
+/* ===== Выравнивание вёрстки: единая сетка отступов 8/16/24, спокойная шкала шрифтов ===== */
+.lp-in,.lpn-in{padding-left:20px;padding-right:20px}
+.lp-in.lp-hero{padding-inline:20px}
+.lp-h1{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.035em;margin-bottom:16px}
+.lp-lead{font-size:17px;line-height:1.55;margin-bottom:24px}
+.lp-h2{font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+.lp-sec{padding:72px 0}
+.lp-sub{font-size:16px;margin-bottom:32px}
+.lp-c h3{font-size:18px}.lp-c p{font-size:15px}
+.lp-badge{font-size:12px;padding:4px 12px;margin-bottom:16px}
+@media(max-width:700px){
+/* Шапка: логотип с названием слева, бургер справа, ничего лишнего */
+.lpn-in{height:56px;padding-left:20px;padding-right:20px}
+.lpn-brand{font-size:16px}
+.lpn-brand .lg{width:32px;height:32px}
+.lpn-brand b{display:inline!important}
+.lpn-acts>.bk:not(.lpn-login){display:none}
+.lpn-burger{width:40px;height:40px;border-radius:10px}
+/* Первый экран */
+.lp-hero{padding:24px 0 32px;gap:24px}
+.lp-h1{font-size:clamp(30px,8.4vw,34px);line-height:1.1;margin-bottom:12px}
+.lp-lead{font-size:15px;line-height:1.5;margin-bottom:20px}
+.lp-cta-row{gap:4px}
+.lp-cta-row .bk{min-height:48px;font-size:15px;padding:0 20px;border-radius:12px}
+/* Главная кнопка одна, вторая - текстовая ссылка */
+.lp-hero .lp-cta-row .bk.ghost{border:0;background:none;min-height:40px;font-weight:600;color:var(--tx);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.lp-note{font-size:12px;margin-top:12px}
+/* Карточка-пример */
+.lp-prev{padding:8px;border-radius:20px;gap:8px}
+.lp-prev .card{padding:16px;border-radius:14px}
+.lp-prev .q{font-size:20px;margin-bottom:12px}
+.lp-prev .op{min-height:44px;font-size:15px;padding:8px 10px;border-radius:10px;gap:8px}
+.lp-prev .op i{width:22px;height:22px;font-size:11px}
+.lp-prev .os{gap:8px}
+.lp-prev .ex{font-size:13px;padding:10px 12px}
+.lp-prev .top{margin-bottom:12px}
+/* Остальные блоки */
+.lp-sec{padding:40px 0}
+.lp-h2{font-size:24px;margin-bottom:8px}
+.lp-sub{font-size:15px;margin-bottom:24px}
+.lp-eye{font-size:12px;margin-bottom:8px}
+.lp-g3,.lp-g4{gap:12px}
+.lp-c{padding:18px;border-radius:16px;gap:8px}
+.lp-c h3{font-size:17px}.lp-c p{font-size:14px}
+.lp-cta{padding:32px 20px;border-radius:20px;gap:16px;margin-bottom:32px}
+.lp-cta .lp-h2{font-size:22px}
+.lp-cta .lp-cta-row .bk.ghost{min-height:44px}
+.lp-ft{padding:24px 0 32px}
+}
+/* карточка-пример убрана */
+.lp-prev{display:none}
+.lp-hero{grid-template-columns:1fr}
+.lp-hero .lp-lead{max-width:560px}
+.lp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.lp-chips .bd{padding:4px 12px;font-size:13px}
+#how{border-top:0;padding:8px 0 40px}#how .lp-h2{font-size:20px;margin-bottom:12px}
+.lp-list{list-style:none;margin:0;padding:0}.lp-list li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--ln)}.lp-list li:last-child{border-bottom:1px solid var(--ln)}
+.lp-list span{flex:none;width:20px;padding-top:2px;color:var(--mu);font-weight:700;font-size:14px}.lp-list b{font-size:16px}.lp-list p{margin:4px 0 0;color:var(--mu);font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const $=s=>document.querySelector(s),KEY='lk-app';
+const C=['PHON','LEX','GRAM','ORTH'],NM={PHON:['Фонетика','Fonetika'],LEX:['Лексика','Leksika'],GRAM:['Грамматика','Grammatika'],ORTH:['Орфография','Orfografiya']};
+const T={prog:['Мой прогресс','Mening yutuqlarim'],train:['Тренажёр','Trenajyor'],dict:['Словарь','Lug’at'],write:['Письмо','Yozuv'],stu:['Ученик','O’quvchi'],tea:['Учитель','O’qituvchi'],chk:['Проверить','Tekshirish'],nxt:['Далее','Keyingi'],streak:['Серия','Seriya'],best:['Рекорд','Rekord'],wake:['Пробуждение цвета','Rang uyg’onishi'],auto:['Авто','Avto'],low:['Низкий','Past'],mid:['Средний','O’rta'],high:['Высокий','Yuqori'],right:['Верно','To’g’ri'],acc:['Точность','Aniqlik'],grp:['Результаты групп','Guruh natijalari'],ctl:['Контрольная','Nazorat'],exp:['Экспериментальная','Tajriba'],pre:['вход','kirish'],post:['выход','chiqish'],csv:['Экспорт CSV','CSV eksport'],ok:['Скопировано','Nusxalandi'],avgE:['Среднее, эксп. группа','O’rtacha, tajriba']};
+const LN=[['Серый','Kulrang'],['Акцент','Urg’u'],['Цвета модулей','Modul ranglari'],['Полный цвет','To’liq rang']];
+const IC={prog:'M4 20V10M10 20V4M16 20v-8M22 20H2',train:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',dict:'M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5',write:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',PHON:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4',LEX:'M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5',GRAM:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',ORTH:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',wake:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.3.3-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z',csv:'M12 3v12M7 10l5 5 5-5M4 21h16'};
+IC.set='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4';
+Object.assign(T,{set:['Настройки','Sozlamalar'],sub:['Курс русского языка · A1–B1','Rus tili kursi · A1–B1'],theme:['Тема','Mavzu'],themeS:['Светлая, тёмная или как в системе','Yorug’, qorong’i yoki tizim bo’yicha'],light:['Светлая','Yorug’'],dark:['Тёмная','Qorong’i'],size:['Размер текста','Matn o’lchami'],sizeS:['Для удобного чтения','Qulay o’qish uchun'],mo:['Анимации','Animatsiyalar'],moS:['Плавные переходы и движение','Silliq o’tishlar'],hint:['Подсказки на узбекском','O’zbekcha izohlar'],hintS:['Пояснение сразу на двух языках','Izoh ikki tilda'],lang:['Язык интерфейса','Interfeys tili'],langS:['Русский или узбекский','Rus yoki o’zbek'],rst:['Сбросить прогресс','Yutuqlarni tozalash'],rstS:['Очки, серия и рекорд обнулятся','Ball, seriya va rekord nolga tushadi'],rstC:['Точно сбросить?','Aniq tozalaymi?'],course:['Мой курс','Mening kursim'],go:['Начать тренировку','Mashqni boshlash']});
+IC.open='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18';IC.worlds=IC.open;
+IC.friends='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8';
+IC.private='M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4';
+Object.assign(T,{worlds:['Миры','Olamlar'],wOpen:['Открытый','Ochiq'],wOpenS:['Для всех. Войти может любой','Hamma uchun. Istalgan kishi kira oladi'],wFr:['Для друзей','Do’stlar uchun'],wFrS:['Только по именам из списка','Faqat ro’yxatdagi ismlar bo’yicha'],wPr:['Закрытый','Yopiq'],wPrS:['Никто не может присоединиться','Hech kim qo’shila olmaydi'],wNew:['Создать мир','Olam yaratish'],wName:['Название мира','Olam nomi'],wNames:['Имена друзей через запятую','Do’stlar ismlari, vergul bilan'],wMake:['Создать','Yaratish'],wJoin:['Войти','Kirish'],wIn:['Вы в этом мире','Siz bu olamdasiz'],wYour:['Ваше имя','Ismingiz'],wNo:['Вашего имени нет в списке друзей','Ismingiz do’stlar ro’yxatida yo’q'],wLock:['Закрыт','Yopiq'],wMem:['участников','a’zo'],wList:['Все миры','Barcha olamlar'],wOwn:['Вы','Siz'],wLeave:['Выйти','Chiqish']});
+const WM={open:['wOpen','wOpenS'],friends:['wFr','wFrS'],private:['wPr','wPrS']};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ic=(k,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+// [код, вопрос, 4 варианта, верный, тема, [пояснение ru, uz]]
+const Q=[
+['PHON','В каком слове есть звук [ы]?',['тили','мыло','лимон','билет'],1,'звук «ы»',['В узбекском нет звука [ы]. Не заменяйте его на [и].','O’zbek tilida [ы] tovushi yo’q. Uni [и] bilan almashtirmang.']],
+['PHON','Где ударение на втором слоге?',['звóнит','звонúт','дóговор','кóмпас'],1,'ударение',['Звонúт: ударение падает на второй слог.','Звонúт: urg’u ikkinchi bo’g’inga tushadi.']],
+['PHON','В каком слове [т] мягкий?',['том','стол','тень','тут'],2,'мягкие согласные',['Перед «е» согласный смягчается: тень.','«е» oldida undosh yumshaydi: тень.']],
+['PHON','Где ударение на первом слоге?',['мóре','горá','рекá','вода́'],0,'ударение',['Мóре: ударение на первом слоге.','Мóре: urg’u birinchi bo’g’inda.']],
+['LEX','Как переводится «kitob»?',['дверь','книга','стол','окно'],1,'перевод',['Kitob — книга.','Kitob — книга (kitob).']],
+['LEX','Я … чай.',['пью','иду','ем','читаю'],0,'сочетаемость',['Чай пьют: «пью».','Choy ichiladi: «пью».']],
+['LEX','Синоним слова «большой»:',['огромный','тихий','узкий','новый'],0,'синонимы',['Большой — огромный.','Большой — огромный (katta).']],
+['LEX','Антоним слова «далеко»:',['близко','высоко','долго','тихо'],0,'антонимы',['Далеко — близко.','Далеко — близко (yaqin).']],
+['GRAM','Я иду в …',['школа','школу','школе','школы'],1,'падежи',['Куда? — винительный падеж: в школу.','Qayerga? — vinitelniy kelishigi: в школу.']],
+['GRAM','… кофе горячий.',['Мой','Моя','Моё','Мои'],0,'род существительных',['Кофе мужского рода: мой кофе.','Кофе — erkak rodi: мой кофе.']],
+['GRAM','Вчера я … книгу.',['читаю','прочитал','прочитаю','читать'],1,'вид глагола',['Прошедшее время, результат: прочитал.','O’tgan zamon, natija: прочитал.']],
+['GRAM','Сейчас я … в школу.',['иду','хожу','ходил','езжу'],0,'глаголы движения',['Одно направление, сейчас: иду.','Bir yo’nalish, hozir: иду.']],
+['GRAM','Я вижу … девушку.',['красивая','красивую','красивой','красивые'],1,'согласование',['Прилагательное согласуется с существительным: красивую девушку.','Sifat otga moslashadi: красивую девушку.']],
+['ORTH','Верное написание:',['жызнь','жизнь','жисть','жисьнь'],1,'жи–ши',['После «ж» пишем «и»: жизнь.','«ж» dan keyin «и» yoziladi: жизнь.']],
+['ORTH','Верное написание:',['карова','корова','корава','коррова'],1,'словарные слова',['Словарное слово: корова.','Lug’at so’zi: корова.']],
+['ORTH','Где верно стоят запятые?',['Я знаю что ты придёшь.','Я знаю, что ты придёшь.','Я, знаю что ты придёшь.','Я знаю что, ты придёшь.'],1,'пунктуация',['Перед «что» ставится запятая.','«что» oldidan vergul qo’yiladi.']],
+['ORTH','Верное написание:',['пожалуйста','пожалуста','пожалуйсто','пожалуйсте'],0,'словарные слова',['Словарное слово: пожалуйста.','Lug’at so’zi: пожалуйста.']]];
+const D={ctl:{pre:[48,70,60,58],post:[54,73,64,62]},exp:{pre:[49,71,62,60],post:[66,77,75,70]}};
+const S0={lang:'ru',role:'stu',tab:'prog',sc:{PHON:48,LEX:71,GRAM:63,ORTH:62},ok:0,tot:0,streak:0,best:0};
+let S=Object.assign({},S0,{q:null,sel:null,done:false,demo:null,toast:false});
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)Object.assign(S,r)}catch(e){}S.lang='ru';
+S.set=Object.assign({theme:'light',fs:100,mo:true,hint:true},S.set);if(S.set.theme==='auto')S.set.theme='light';
+S.worlds=S.worlds||[{id:1,name:'Русский с нуля',mode:'open',owner:'Дильноза',n:128,inn:false},{id:2,name:'Группа 7-Б',mode:'friends',owner:'Азиз',n:12,inv:['Мадина','Рустам','Нигора'],inn:false},{id:3,name:'Мой мир',mode:'private',owner:'me',n:1,inn:true}];
+S.wf={name:'',mode:'open',names:''};S.jn={};S.err=null;S.view=S.view||'welcome';S.ti=0;S.ta=[];S.nm='';S.ld=S.ld||{n:'',c:''};S.err2=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang:S.lang,sc:S.sc,ok:S.ok,tot:S.tot,streak:S.streak,best:S.best,set:S.set,worlds:S.worlds,view:S.view==='app'?'app':'welcome',guest:S.guest,me:S.me,email:S.email,pic:S.pic,gid:S.gid,lead:S.lead,ld:S.ld}))}catch(e){}};
+const t=k=>T[k][0],ln=n=>LN[n-1][S.lang==='ru'?0:1];
+const FX={worlds:false,teacher:false,wake:false};
+const lev=p=>p<50?'low':p<75?'mid':'high';
+function newQ(){const f={prog:null,train:'GRAM',dict:'LEX',write:'ORTH'}[S.tab];const p=Q.map((x,i)=>i).filter(i=>(!f||Q[i][0]===f)&&i!==S.q);S.q=p[Math.floor(Math.random()*p.length)];S.sel=null;S.done=false}
+function widgets(tea){return '<div class="ws">'+C.map((c,i)=>{const v=tea?D.exp.post[i]:S.sc[c],d=tea?v-D.ctl.post[i]:v-S0.sc[c];return `<div class="w" style="--cc:var(--c${c[0]})"><div class="wh">${ic(c)}${c}<span class="bd">${t(lev(v))}</span></div><div class="big">${v}</div><div class="dl">${tea?'Δ '+t('ctl').toLowerCase():NM[c][S.lang==='ru'?0:1]} ${d>=0?'+':''}${d}</div><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('')+'</div>'}
+function task(){const q=Q[S.q],L=S.lang==='ru'?0:1;
+return `<div class="card"><div class="top"><span class="bd" style="color:var(--c${q[0][0]})">${q[0]}</span><span class="bd">${q[4]}</span></div><h2 class="q">${q[1]}</h2><div class="os">${q[2].map((o,i)=>`<button class="op${S.sel===i?' sel':''}${S.done?(i===q[3]?' ok':i===S.sel?' bad':''):''}" data-a="opt:${i}" ${S.done?'disabled':''}><i>${i+1}</i>${o}</button>`).join('')}</div>${S.done?`<div class="ex ${S.sel===q[3]?'good':'miss'}"><div class="exh">${S.sel===q[3]?g('Верно!','To’g’ri!'):g('Разберём ошибку','Xatoni tahlil qilamiz')}</div>${q[5][L]}${S.set.hint&&L===0?`<br><span style="color:var(--mu)">${q[5][1]}</span>`:''}</div>`:''}
+<div class="ft"><div class="st"><span aria-hidden="true">🔥</span>${S.streak}<span class="bd">${t('streak')}</span></div><span class="bd">${t('best')} ${S.best}</span><span class="sp"></span>${S.done?`<button class="bk" data-a="nxt">${t('nxt')}</button>`:`<button class="bk" data-a="chk" ${S.sel===null?'disabled':''}>${t('chk')}</button>`}</div></div>`}
+function teacher(){const row=(g,k)=>`<tr><td>${t(g)}, ${t(k)}</td>${D[g][k].map(v=>`<td>${v}</td>`).join('')}</tr>`;
+return `<div class="card"><div class="top"><span class="bd">${t('grp')}</span></div><div class="tw"><table><tr><th></th>${C.map(c=>`<th>${c}</th>`).join('')}</tr>${row('ctl','pre')}${row('ctl','post')}${row('exp','pre')}${row('exp','post')}</table></div><div class="ft"><span class="sp"></span><button class="bk" data-a="csv">${ic('csv')}${S.toast?t('ok'):t('csv')}</button></div></div>`}
+function panel(real,lvl){const acc=S.tot?Math.round(100*S.ok/S.tot):0;
+if(!FX.wake)return `<div class="pn"><div class="pt">${ic('prog',20)}${t('prog')}</div><div class="kv"><span>${t('right')}</span><b>${S.ok}/${S.tot}</b></div><div class="kv"><span>${t('acc')}</span><b>${acc}%</b></div><div class="kv"><span>${t('streak')}</span><b>🔥 ${S.streak}</b></div></div>`;
+return `<div class="pn"><div class="pt">${ic('wake',20)}${t('wake')}</div><div class="lv">${lvl}/4</div><div style="font-weight:700">${ln(lvl)}</div><div class="lb">${[1,2,3,4].map(n=>`<button class="${lvl===n?'on':''}" data-a="lvl:${n}" aria-label="${n}/4">${n}</button>`).join('')}</div>
+<div class="sw"><i style="background:var(--cP)"></i><i style="background:var(--cL)"></i><i style="background:var(--cG)"></i><i style="background:var(--cO)"></i></div>
+${real<4?`<div class="bar" style="--cc:var(--ac)"><i style="width:${(S.ok%4)*25}%"></i></div><div class="dl" style="margin-top:6px">${real}/4 → ${real+1}/4 · ${S.ok%4}/4</div>`:''}
+<button class="sec" data-a="auto">${t('auto')}</button>
+<div style="margin-top:14px"><div class="kv"><span>${t('right')}</span><b>${S.ok}/${S.tot}</b></div><div class="kv"><span>${t('acc')}</span><b>${acc}%</b></div><div class="kv"><span>${t('streak')}</span><b>🔥 ${S.streak}</b></div></div></div>`}
+function applySet(){const s=S.set,h=document.documentElement;s.theme==='auto'?h.removeAttribute('data-theme'):h.dataset.theme=s.theme;document.body.style.zoom=s.fs/100;document.body.classList.toggle('nomo',!s.mo)}
+function settings(){const s=S.set,L=S.lang==='ru'?0:1;
+const seg=(a,cur,o)=>`<div class="seg">${o.map(([v,l])=>`<button class="${cur==v?'on':''}" data-a="${a}:${v}">${l}</button>`).join('')}</div>`;
+const tg=k=>`<button class="tg${s[k]?' on':''}" role="switch" aria-checked="${s[k]}" data-a="tg:${k}"></button>`;
+const row=(a,b,c)=>`<div class="row"><div><b>${t(a)}</b><small>${t(b)}</small></div>${c}</div>`;
+return `<div class="card"><div class="top"><span class="bd">${t('set')}</span></div>${row('theme','themeS',seg('theme',s.theme,[['light',t('light')],['dark',t('dark')]]))}${row('size','sizeS',seg('fs',s.fs,[[90,'A−'],[100,'A'],[115,'A+']]))}${row('lang','langS',seg('lang',S.lang,[['ru','RU'],['uz','UZ']]))}${S.me&&!S.guest?`<div class="row"><div class="ua">${S.pic?`<img src="${esc(S.pic)}" alt="" referrerpolicy="no-referrer">`:''}<div><b>${esc(S.me)}</b><small>${esc(S.email||'')}</small></div></div><button class="bk ghost" data-a="logout">${g('Выйти','Chiqish')}</button></div>`:`<div class="row"><div><b>${g('Аккаунт','Akkaunt')}</b><small>${g('Войдите, чтобы сохранить прогресс','Yutuqlarni saqlash uchun kiring')}</small></div><button class="bk" data-a="go:acc">${g('Войти через Google','Google orqali kirish')}</button></div>`}${row('hint','hintS',tg('hint'))}${row('mo','moS',tg('mo'))}${row('rst','rstS',`<button class="dng" data-a="reset">${S.conf?t('rstC'):t('rst')}</button>`)}</div>`}
+function worlds(){const f=S.wf;
+const md=Object.keys(WM).map(k=>`<button class="md${f.mode===k?' on':''}" data-a="wmode:${k}">${ic(k,22)}<b>${t(WM[k][0])}</b><small>${t(WM[k][1])}</small></button>`).join('');
+const mk=`<div class="card"><div class="top"><span class="bd">${t('wNew')}</span></div><input class="in" data-in="name" placeholder="${t('wName')}" value="${esc(f.name)}" maxlength="40"><div class="mds">${md}</div>${f.mode==='friends'?`<input class="in" data-in="names" placeholder="${t('wNames')}" value="${esc(f.names)}">`:''}<div class="ft"><span class="sp"></span><button class="bk" data-a="wmake" ${f.name.trim()?'':'disabled'}>${t('wMake')}</button></div></div>`;
+const row=w=>{const own=w.owner==='me';let act;
+if(w.inn)act=`<span class="bd">${t('wIn')}</span>${own?'':`<button class="bk ghost" data-a="wleave:${w.id}">${t('wLeave')}</button>`}`;
+else if(w.mode==='open')act=`<button class="bk" data-a="wjoin:${w.id}">${t('wJoin')}</button>`;
+else if(w.mode==='friends')act=`<input class="in sm" data-in="jn${w.id}" placeholder="${t('wYour')}" value="${esc(S.jn[w.id]||'')}"><button class="bk" data-a="wjoin:${w.id}">${t('wJoin')}</button>`;
+else act=`<span class="bd">${ic('private',14)} ${t('wLock')}</span>`;
+return `<div class="wr"><div class="wi">${ic(w.mode,22)}</div><div class="wt"><b>${esc(w.name)}<span class="bd">${t(WM[w.mode][0])}</span></b><small>${esc(own?t('wOwn'):w.owner)}, ${w.n} ${t('wMem')}</small></div><div class="wa">${act}</div>${S.err===w.id?`<div class="er">${t('wNo')}</div>`:''}</div>`};
+return mk+`<div class="card"><div class="top"><span class="bd">${t('wList')}</span></div><div class="wl">${S.worlds.map(row).join('')}</div></div>`}
+const TQ=[0,4,8,13,5,10],g=(r,u)=>r;
+function gb(){return `<div class="gb"><span>${g('Прогресс хранится только на этом устройстве','Yutuqlar faqat shu qurilmada saqlanadi')}</span><button class="bk" data-a="go:acc">${g('Сохранить прогресс','Yutuqlarni saqlash')}</button></div>`}
+const LOGO='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';
+function landing(){const L=S.lang==='ru'?0:1;
+const cv={PHON:'--pc',LEX:'--pl',GRAM:'--pg',ORTH:'--po'};
+const nav=`<header class="lpn" id="lpn"><div class="lpn-in"><a class="lpn-brand" href="#top" aria-label="LingvoKompas, наверх"><div class="lg">${LOGO}</div><b>LingvoKompas</b></a><nav class="lpn-links" id="lpnmenu" aria-label="Главное меню"><a href="#how">О курсе</a><div class="lpn-m"><button class="bk ghost" data-a="go:acc">Войти</button><div class="seg"><button class="${L?'':'on'}" data-a="lang:ru">RU</button><button class="${L?'on':''}" data-a="lang:uz">UZ</button></div></div></nav><div class="lpn-acts"><div class="seg"><button class="${L?'':'on'}" data-a="lang:ru">RU</button><button class="${L?'on':''}" data-a="lang:uz">UZ</button></div><button class="bk ghost lpn-login" data-a="go:acc">Войти</button><button class="bk" data-a="go:acc">Начать</button><button class="lpn-burger" type="button" data-menu aria-label="Меню" aria-expanded="false" aria-controls="lpnmenu"><svg class="i-o" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-c" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></header>`;
+const pv=[['PHON',48],['LEX',71],['GRAM',63],['ORTH',62]].map(([c,v])=>`<div class="w" style="--cc:var(${cv[c]})"><div class="wh">${ic(c)}${c}<span class="bd">${t(lev(v))}</span></div><div class="big">${v}</div><div class="dl">${NM[c][L]}</div><div class="bar"><i style="width:${v}%"></i></div></div>`).join('');
+const opts=['школа','школу','школе','школы'].map((o,i)=>`<div class="op${i===1?' ok':''}"><i>${i+1}</i>${o}</div>`).join('');
+const hero=`<section class="lp-in lp-hero"><div><span class="lp-badge">${g('Курс русского языка · A1–B1','Rus tili kursi · A1–B1')}</span><h1 class="lp-h1">${g('Русский язык шаг за шагом','Rus tili bosqichma-bosqich')}</h1><p class="lp-lead">${g('Тест и короткие задания с разбором от вашей учительницы. Она видит имена и результаты учеников.','Ustozingizdan test va tahlilli qisqa topshiriqlar. Ustoz o’quvchilarning ismlari va natijalarini ko’radi.')}</p><div class="lp-cta-row"><button class="bk" data-a="go:acc">${g('Зарегистрироваться','Ro’yxatdan o’tish')}</button></div><div class="lp-note">${g('Ваше имя увидит учитель · тест занимает 2 минуты','Ismingizni ustoz ko’radi · test 2 daqiqa vaqt oladi')}</div></div><div class="lp-prev" aria-hidden="true"><div class="ws">${pv}</div><div class="card"><div class="top"><span class="bd" style="color:var(--pg)">GRAM</span><span class="bd">${g('падежи','kelishiklar')}</span></div><h2 class="q">${g('Я иду в …','Men … ga boraman')}</h2><div class="os">${opts}</div><div class="ex">${g('Куда? — винительный падеж: в школу.','Qayerga? — vinitelniy kelishigi: в школу.')}</div></div></div></section>`;
+const step=(n,a,b)=>`<div class="lp-c"><div class="lp-n">${n}</div><h3>${a}</h3><p>${b}</p></div>`;
+const row=(n,a,b)=>`<li><span>${n}</span><div><b>${a}</b><p>${b}</p></div></li>`;
+const how=`<section class="lp-sec" id="how"><div class="lp-in"><h2 class="lp-h2">${g('Как это работает','Bu qanday ishlaydi')}</h2><ol class="lp-list">${row(1,g('Регистрация','Ro’yxatdan o’tish'),g('Имя и фамилия — чтобы учитель знал, чьи это результаты.','Ism va familiya — ustoz natijalar kimniki ekanini bilishi uchun.'))}${row(2,g('Тест и задания','Test va topshiriqlar'),g('Шесть вопросов определяют уровень, дальше — короткие задания с разбором.','Oltita savol darajani aniqlaydi, keyin — tahlilli qisqa topshiriqlar.'))}${row(3,g('Результаты','Natijalar'),g('Вы видите свой прогресс, а учитель — результаты учеников.','Siz o’z natijangizni, ustoz esa o’quvchilar natijalarini ko’rasiz.'))}</ol></div></section>`;
+const sk={PHON:[g('Ударение и произношение','Urg’u va talaffuz'),g('Где ставить ударение и как звучат слова.','Urg’u qayerda va so’zlar qanday eshitiladi.')],LEX:[g('Слова и значения','So’zlar va ma’nolar'),g('Перевод, синонимы, антонимы, сочетаемость.','Tarjima, sinonim, antonim, birikuv.')],GRAM:[g('Падежи и глаголы','Kelishik va fe’llar'),g('Падежи, вид глагола, глаголы движения, согласование.','Kelishiklar, fe’l turi, harakat fe’llari, moslashuv.')],ORTH:[g('Правописание','Imlo'),g('Жи–ши, словарные слова, запятые.','Жи–ши, lug’at so’zlari, vergullar.')]};
+const skills=`<section class="lp-sec" id="skills"><div class="lp-in"><div class="lp-eye">${g('Чему научитесь','Nimani o’rganasiz')}</div><h2 class="lp-h2">${g('Четыре навыка — у каждого свой цвет','To’rtta ko’nikma — har birining o’z rangi')}</h2><p class="lp-sub">${g('Видно, что уже получается, а что стоит подтянуть.','Nima yaxshi chiqayotgani va nimani kuchaytirish kerakligi ko’rinadi.')}</p><div class="lp-g4">${C.map(c=>`<div class="lp-c"><div class="lp-i" style="color:var(${cv[c]})">${ic(c,24)}</div><div class="lp-eye" style="margin:6px 0 0;color:var(${cv[c]})">${c}</div><h3>${sk[c][0]}</h3><p>${sk[c][1]}</p></div>`).join('')}</div></div></section>`;
+const who=`<section class="lp-sec" id="who"><div class="lp-in"><div class="lp-eye">${g('Для кого','Kim uchun')}</div><h2 class="lp-h2">${g('Для тех, кто говорит на узбекском и на русском','O’zbek va rus tillida gapiradiganlar uchun')}</h2><p class="lp-sub">${g('Курс подходит и тем, для кого русский — второй язык, и тем, кто говорит по-русски, но хочет писать и говорить без ошибок.','Kurs rus tili ikkinchi til bo’lganlarga ham, ruscha gapirib, xatosiz yozish va gapirishni istaydiganlarga ham mos.')}</p><div class="lp-g3">${step('UZ',g('Если вы говорите на узбекском','O’zbek tilida gapirsangiz'),g('Объяснения на узбекском рядом с русскими примерами — можно переключить язык в один клик.','Rus tilidagi misollar yonida o’zbekcha izohlar — tilni bir bosishda almashtirish mumkin.'))}${step('RU',g('Если вы говорите по-русски','Ruscha gapirsangiz'),g('Ударение, падежи, правописание: закрепите грамотность и закройте пробелы.','Urg’u, kelishiklar, imlo: savodxonlikni mustahkamlang va bo’shliqlarni to’ldiring.'))}${step('A1–B1',g('Любой уровень от A1 до B1','A1 dan B1 gacha istalgan daraja'),g('Пробный тест подскажет, с чего начать, — без регистрации.','Sinov testi nimadan boshlashni aytadi — ro’yxatdan o’tmasdan.'))}</div></div></section>`;
+const dots=[['--tx'],['--pg'],['--pc','--pl','--pg','--po'],['--pc','--pl','--pg','--po']];
+const color=`<section class="lp-sec" id="color"><div class="lp-in"><div class="lp-eye">${t('wake')}</div><h2 class="lp-h2">${g('Интерфейс просыпается вместе с вами','Interfeys siz bilan birga uyg’onadi')}</h2><p class="lp-sub">${g('Каждые четыре верных ответа поднимают уровень на ступень: от строгого чёрно-белого до полной палитры.','Har to’rtta to’g’ri javob darajani bir pog’onaga ko’taradi: qat’iy oq-qoradan to’liq ranglargacha.')}</p><div class="lp-g4">${[1,2,3,4].map(n=>`<div class="lp-c"${n===4?' style="background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 14%,var(--sf)),color-mix(in srgb,var(--pg) 16%,var(--sf)) 60%,color-mix(in srgb,var(--pl) 14%,var(--sf)))"':''}><div class="lp-dots">${dots[n-1].map(d=>`<i style="background:var(${d})"></i>`).join('')}</div><div class="lp-eye" style="margin:0">${n}/4</div><h3>${ln(n)}</h3></div>`).join('')}</div></div></section>`;
+const wd=k=>`<div class="lp-c"><div class="lp-i">${ic(k,24)}</div><h3>${t(WM[k][0])}</h3><p>${t(WM[k][1])}</p></div>`;
+const wor=`<section class="lp-sec" id="worlds"><div class="lp-in"><div class="lp-eye">${t('worlds')}</div><h2 class="lp-h2">${g('Учитесь вместе — в своём мире','Birga o’qing — o’z olamingizda')}</h2><p class="lp-sub">${g('Создайте мир для класса или друзей и решите, кто сможет в него войти.','Sinf yoki do’stlar uchun olam yarating va unga kim kirishini o’zingiz belgilang.')}</p><div class="lp-g3">${['open','friends','private'].map(wd).join('')}</div></div></section>`;
+const tr=(g2,k)=>`<tr><td>${t(g2)}, ${t(k)}</td>${D[g2][k].map(v=>`<td>${v}</td>`).join('')}</tr>`;
+const teach=`<section class="lp-sec" id="teach"><div class="lp-in lp-split"><div><div class="lp-eye">${t('tea')}</div><h2 class="lp-h2">${g('Панель учителя и исследователя','O’qituvchi va tadqiqotchi paneli')}</h2><p class="lp-sub">${g('Сравнивайте контрольную и экспериментальную группы по четырём компетенциям и выгружайте результаты в CSV.','Nazorat va tajriba guruhlarini to’rt kompetensiya bo’yicha solishtiring va natijalarni CSV ga yuklang.')}</p></div><div class="card" style="pointer-events:none"><div class="top"><span class="bd">${t('grp')}</span></div><div class="tw"><table><tr><th></th>${C.map(c=>`<th>${c}</th>`).join('')}</tr>${tr('ctl','post')}${tr('exp','post')}</table></div></div></div></section>`;
+const cta=`<div class="lp-in"><div class="lp-cta"><h2 class="lp-h2">${g('Узнайте свой уровень за две минуты','Darajangizni ikki daqiqada bilib oling')}</h2><div class="lp-cta-row" style="justify-content:center"><button class="bk" data-a="go:acc">${g('Зарегистрироваться','Ro’yxatdan o’tish')}</button></div></div></div>`;
+const ft=`<footer class="lp-ft"><div class="lp-in"><div class="lp-brand"><div class="lg">${LOGO}</div><b>LingvoKompas</b></div><nav><a href="#how">${g('О курсе','Kurs haqida')}</a></nav><span style="color:var(--mu);font-size:13px">© LingvoKompas</span></div></footer>`;
+return `<div class="lp">${nav}${hero}${ft}</div>`}
+function gate(){const v=S.view,L=S.lang==='ru'?0:1;if(v==='welcome')return landing();
+const top=`<div class="gtop"><div class="lg" style="margin:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><div class="seg"><button class="${L?'':'on'}" data-a="lang:ru">RU</button><button class="${L?'on':''}" data-a="lang:uz">UZ</button></div></div>`;
+const back=`<button class="lk" data-a="go:welcome">${g('Назад','Orqaga')}</button>`;
+const app=`<button class="lk" data-a="guest">${g('Смотреть приложение','Ilovani ko’rish')}</button>`;
+let b;
+if(v==='trial'){const q=Q[TQ[S.ti]];b=`<div class="top"><span class="bd">${g('Пробный тест','Sinov testi')}</span><span class="bd">${S.ti+1}/${TQ.length}</span></div><div class="bar"><i style="width:${100*S.ti/TQ.length}%"></i></div><h2 class="q">${q[1]}</h2><div class="os">${q[2].map((o,i)=>`<button class="op" data-a="ta:${i}"><i>${i+1}</i>${o}</button>`).join('')}</div>${back}`}
+else if(v==='res'){const r=S.ta.map((a,i)=>a===Q[TQ[i]][3]),n=r.filter(Boolean).length,lv=n<3?['A1','Начальный','Boshlang’ich']:n<5?['A2','Базовый','Bazaviy']:['B1','Уверенный','Ishonchli'];
+b=`<div class="top"><span class="bd">${g('Ваш уровень','Sizning darajangiz')}</span></div><h1 class="gh">${lv[0]}, ${lv[L+1]}</h1><p class="gp">${n}/${TQ.length}</p><div class="top">${r.map((x,i)=>`<span class="bd" style="color:var(${x?'--ok':'--bad'})">${NM[Q[TQ[i]][0]][L]} ${x?'✓':'✗'}</span>`).join('')}</div><button class="bk" data-a="go:lead">${g('Записаться на курс','Kursga yozilish')}</button><button class="bk ghost" data-a="go:trial">${g('Пройти заново','Qayta topshirish')}</button>${app}`}
+else if(v==='lead'){b=S.lead?`<h1 class="gh">${g('Заявка сохранена','Ariza saqlandi')}</h1><p class="gp">${g('Мы свяжемся с вами.','Siz bilan bog’lanamiz.')}</p>${app}`:`<h1 class="gh">${g('Запись на курс','Kursga yozilish')}</h1><p class="gp">${g('Оставьте имя и телефон или Telegram.','Ism va telefon yoki Telegram qoldiring.')}</p><input class="in" data-in="ln" placeholder="${g('Ваше имя','Ismingiz')}" value="${esc(S.ld.n)}"><input class="in" data-in="lc" placeholder="${g('Телефон или Telegram','Telefon yoki Telegram')}" value="${esc(S.ld.c)}">${S.err2?`<div class="er">${g('Заполните оба поля','Ikkala maydonni to’ldiring')}</div>`:''}<button class="bk" data-a="lead">${g('Отправить заявку','Ariza yuborish')}</button>${back}`}
+else if(v==='acc'){b=`<h1 class="gh">${g('Регистрация','Ro’yxatdan o’tish')}</h1><p class="gp">${g('Введите имя и фамилию: учитель увидит их вместе с вашими результатами. После регистрации начнётся тест.','Ism va familiyangizni kiriting: ustoz ularni natijalaringiz bilan birga ko’radi. Ro’yxatdan o’tgach, test boshlanadi.')}</p><div id="gbtn"></div>${S.gerr?`<div class="er">${g('Не удалось войти через Google. Попробуйте ещё раз.','Google orqali kirib bo’lmadi. Qayta urinib ko’ring.')}</div>`:''}<div class="gdiv">${g('или','yoki')}</div><input class="in" data-in="nm" placeholder="${g('Имя и фамилия','Ism va familiya')}" value="${esc(S.nm)}" maxlength="30">${S.err2?`<div class="er">${g('Введите имя и фамилию','Ism va familiyangizni kiriting')}</div>`:''}<button class="bk" data-a="reg">${g('Начать тест','Testni boshlash')}</button>${back}`}
+else b=`<h1 class="gh">${g('Русский язык шаг за шагом','Rus tili bosqichma-bosqich')}</h1><p class="gp">${g('Пройдите пробный тест без регистрации: за две минуты узнаете свой уровень и решите, нужен ли вам курс.','Ro’yxatdan o’tmasdan sinov testidan o’ting: ikki daqiqada darajangizni bilasiz va kurs kerak yoki yo’qligini hal qilasiz.')}</p><button class="bk" data-a="go:trial">${g('Пройти пробный тест','Sinov testini boshlash')}</button><button class="bk ghost" data-a="go:acc">${g('Создать аккаунт','Akkaunt yaratish')}</button><button class="lk" data-a="guest">${g('Смотреть без регистрации','Ro’yxatsiz ko’rish')}</button>`;
+return `<div class="gt"><div class="gi">${top}<div class="gm">${b}</div></div></div>`}
+function reveal(){if(!('IntersectionObserver' in window)||!S.set.mo||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.lp-sec .lp-eye,.lp-sec .lp-h2,.lp-sec .lp-sub,.lp-sec .lp-c,.lp-cta').forEach(el=>{el.style.transitionDelay=el.classList.contains('lp-c')?(Array.prototype.indexOf.call(el.parentNode.children,el)%4)*90+'ms':'0ms';el.classList.add('rv');io.observe(el)})}
+function draw(){applySet();if(S.view!=='app'){document.body.dataset.l=1;document.documentElement.lang=S.lang==='ru'?'ru':'uz';$('#app').innerHTML=gate();if(S.view==='acc')renderGoogle();if(S.view==='welcome')reveal();return}const real=Math.min(4,1+Math.floor(S.ok/4)),lvl=FX.wake?(S.demo||real):3,tea=FX.teacher&&S.role==='tea';document.body.dataset.l=lvl;document.documentElement.lang=S.lang==='ru'?'ru':'uz';
+const _k=S.tab+':'+S.q,_f=_k!==S._k,_e=S.done&&!S._d;S._k=_k;S._d=S.done;
+$('#app').innerHTML=`<div class="app${_f?' fresh':''}${_e?' exf':''}"><aside class="side"><div class="lg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><div class="lbl">${t('course')}</div>${['prog','train','dict','write',...(FX.worlds?['worlds']:[]),'set'].map(k=>`<button class="tab${S.tab===k?' on':''}" data-a="tab:${k}">${ic(k,22)}<span>${t(k)}</span></button>`).join('')}<span style="flex:1"></span>${FX.teacher?`<div class="sg"><button class="${!tea?'on':''}" data-a="role:stu">${t('stu')}</button><button class="${tea?'on':''}" data-a="role:tea">${t('tea')}</button></div>`:''}<div class="sg"><button class="${S.lang==='ru'?'on':''}" data-a="lang:ru">RU</button><button class="${S.lang==='uz'?'on':''}" data-a="lang:uz">UZ</button></div></aside><main class="mn">${S.guest?gb():''}<header class="hd"><h1>${t(S.tab)}</h1><p>LingvoKompas · ${t('sub')}</p>${S.tab==='prog'?`<div class="acts"><button class="bk" data-a="tab:train">${t('go')}</button><button class="bk ghost" data-a="tab:set">${t('set')}</button></div>`:''}</header>${S.tab==='set'?settings():S.tab==='worlds'?worlds():widgets(tea)+(tea?teacher():task())}</main><aside class="rp">${panel(real,lvl)}</aside></div>`}
+function chk(){const q=Q[S.q],good=S.sel===q[3];S.tot++;if(good){S.ok++;S.streak++;S.best=Math.max(S.best,S.streak);S.sc[q[0]]=Math.min(100,S.sc[q[0]]+2)}else{S.streak=0;S.sc[q[0]]=Math.max(0,S.sc[q[0]]-1)}S.done=true;save()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,v]=b.dataset.a.split(':');
+if(a==='opt'&&!S.done)S.sel=+v;else if(a==='chk'&&S.sel!==null)chk();else if(a==='nxt')newQ();
+else if(a==='tab'){S.tab=v;S.role='stu';newQ()}else if(a==='role')S.role=v;else if(a==='lang'){}
+else if(a==='theme')S.set.theme=v;else if(a==='fs')S.set.fs=+v;else if(a==='tg')S.set[v]=!S.set[v];else if(a==='reset'){if(S.conf){S.sc=Object.assign({},S0.sc);S.ok=S.tot=S.streak=S.best=0;S.conf=false}else S.conf=true}else if(a==='lvl')S.demo=+v;else if(a==='auto')S.demo=null;
+else if(a==='go'){window.scrollTo(0,0);S.view=v;if(v==='trial'){S.ti=0;S.ta=[]}S.err2=false}
+else if(a==='logout'){S.me=S.email=S.pic=S.gid=null;S.guest=false;S.view='welcome';try{google.accounts.id.disableAutoSelect()}catch(x){}save()}
+else if(a==='guest'){window.scrollTo(0,0);S.view='app';S.guest=true;save()}
+else if(a==='ta'){S.ta[S.ti]=+v;S.ti++;if(S.ti>=TQ.length)S.view='res'}
+else if(a==='reg'){if(S.nm.trim()){S.me=S.nm.trim();S.guest=false;S.err2=false;if(S.tot){S.view='app'}else{S.view='trial';S.ti=0;S.ta=[]}save()}else S.err2=true}
+else if(a==='lead'){if(S.ld.n.trim()&&S.ld.c.trim()){S.lead=true;S.err2=false;save()}else S.err2=true}
+else if(a==='wmode')S.wf.mode=v;
+else if(a==='wmake'){const f=S.wf;if(f.name.trim()){S.worlds.unshift({id:Date.now(),name:f.name.trim(),mode:f.mode,owner:'me',n:1,inv:f.mode==='friends'?f.names.split(',').map(x=>x.trim()).filter(Boolean):[],inn:true});S.wf={name:'',mode:'open',names:''};save()}}
+else if(a==='wjoin'){const w=S.worlds.find(x=>x.id==v);if(w){if(w.mode==='open'){w.inn=true;w.n++;save()}else if(w.mode==='friends'){const nm=(S.jn[v]||'').trim().toLowerCase();if(nm&&(w.inv||[]).some(x=>x.toLowerCase()===nm)){w.inn=true;w.n++;save()}else S.err=w.id}}}
+else if(a==='wleave'){const w=S.worlds.find(x=>x.id==v);if(w&&w.inn){w.inn=false;w.n=Math.max(0,w.n-1);save()}}
+else if(a==='csv'){const L=['group,test,'+C.join(',')];['ctl','exp'].forEach(g=>['pre','post'].forEach(k=>L.push([g==='ctl'?'control':'experiment',k,...D[g][k]].join(','))));try{navigator.clipboard.writeText(L.join('\n'))}catch(x){}S.toast=true;setTimeout(()=>{S.toast=false;draw()},1500)}
+if(a!=='reset')S.conf=false;if(a!=='wjoin')S.err=null;if(['theme','fs','tg','reset','lang'].includes(a))save();smooth(a)});
+document.addEventListener('keydown',e=>{if(S.view!=='app'||S.role!=='stu'||S.tab==='set'||S.tab==='worlds')return;if(/^[1-4]$/.test(e.key)&&!S.done){S.sel=+e.key-1;draw()}else if(e.key==='Enter'){if(S.done)newQ();else if(S.sel!==null)chk();draw()}});
+document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;const v=e.target.value;if(k==='name'||k==='names')S.wf[k]=v;else if(k==='ln')S.ld.n=v;else if(k==='lc')S.ld.c=v;else if(k==='nm')S.nm=v;else S.jn[k.slice(2)]=v;const m=$('[data-a="wmake"]');if(m)m.disabled=!S.wf.name.trim()});
+// ===== Вход через Google =====
+const GCID='ВСТАВЬТЕ_СЮДА_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+let gInit=false;
+function jwt(tk){const p=tk.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(atob(p).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}
+function onGoogle(r){try{const u=jwt(r.credential);S.me=u.name||u.given_name||u.email;S.email=u.email;S.pic=u.picture||'';S.gid=u.sub;S.guest=false;S.gerr=false;if(S.tot){S.view='app';S.tab='prog'}else{S.view='trial';S.ti=0;S.ta=[]}save()}catch(e){S.gerr=true}draw()}
+function renderGoogle(){const el=document.getElementById('gbtn');if(!el)return;
+if(GCID.indexOf('ВСТАВЬТЕ')===0){el.innerHTML='<div class="er">Google-вход не настроен: вставьте Client ID в константу GCID.</div>';return}
+if(!window.google||!google.accounts)return;
+if(!gInit){google.accounts.id.initialize({client_id:GCID,callback:onGoogle});gInit=true}
+google.accounts.id.renderButton(el,{type:'standard',theme:S.set.theme==='dark'?'filled_black':'outline',size:'large',text:'continue_with',shape:'pill',width:Math.min(360,el.parentNode.clientWidth||360),locale:S.lang==='ru'?'ru':'uz'})}
+window.addEventListener('load',renderGoogle);
+const SMOOTH=['lang','go','guest','tab','role','logout','lvl','auto','theme'];
+function smooth(a){const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!SMOOTH.includes(a)||!S.set.mo||reduce){draw();return}
+if(document.startViewTransition){document.startViewTransition(()=>draw());return}
+draw();const el=$('#app');el.classList.remove('fx');void el.offsetWidth;el.classList.add('fx')}
+newQ();draw();
+</script>
+<script>
+(function(){var h=function(){return document.getElementById('lpn')};
+function set(o){var n=h();if(!n)return;n.classList.toggle('open',o);var b=n.querySelector('[data-menu]');if(b)b.setAttribute('aria-expanded',o)}
+document.addEventListener('click',function(e){var n=h();if(!n)return;
+if(e.target.closest('[data-menu]')){set(!n.classList.contains('open'))}
+else if(n.classList.contains('open')&&(!e.target.closest('#lpn')||e.target.closest('.lpn-links a')||e.target.closest('[data-a]')))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+addEventListener('resize',function(){if(innerWidth>900)set(false)})})();
+</script>
+</body>
+</html>
